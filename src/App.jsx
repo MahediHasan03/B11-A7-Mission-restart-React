@@ -1,33 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+
+import { Suspense } from 'react'
 import './App.css'
+import Banner from './Components/Banner/Banner'
+import CustomerTickets from './Components/CustomerTickets/CustomerTickets'
+import Footer from './Components/Footer/Footer'
+import Navbar from './Components/Navbar/Navbar'
+
+const fetchTickets = async () =>{
+    const res = await fetch("/CostomerTickets.json")
+    return res.json();
+}
 
 function App() {
-  const [count, setCount] = useState(0)
 
+  const ticketPromise = fetchTickets();
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Navbar></Navbar>
+      <Banner></Banner>
+      <Suspense fallback={<span className="loading loading-spinner text-warning"></span>}>
+        <CustomerTickets ticketPromise={ticketPromise}></CustomerTickets>
+      </Suspense>
+      <Footer></Footer>
     </>
   )
 }
