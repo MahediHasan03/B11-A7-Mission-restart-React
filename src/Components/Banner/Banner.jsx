@@ -4,7 +4,7 @@ import vec1 from "../../assets/vec-1.png";
 const Banner = () => {
   return (
     <div className="m-10 grid md:grid-cols-2 gap-6">
-
+      {/* Card 1 */}
       <div className="relative rounded-xl p-10 text-white bg-gradient-to-r from-[#5A2DD8] to-[#8B5CF6] overflow-hidden">
 
         <img

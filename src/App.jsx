@@ -7,7 +7,7 @@ import Footer from './Components/Footer/Footer'
 import Navbar from './Components/Navbar/Navbar'
   import { ToastContainer, toast } from 'react-toastify';
 
-
+// Fetching Data
 const fetchTickets = async () =>{
     const res = await fetch("/CostomerTickets.json")
     return res.json();
@@ -20,7 +20,7 @@ function App() {
     <>
       <Navbar></Navbar>
       <Banner></Banner>
-      <Suspense fallback={<span className="loading loading-spinner text-warning"></span>}>
+      <Suspense fallback={<span className="loading loading-spinner text-warning "></span>}>
         <CustomerTickets ticketPromise={ticketPromise}></CustomerTickets>
       </Suspense>
       <Footer></Footer>
