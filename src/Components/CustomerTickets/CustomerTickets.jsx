@@ -25,7 +25,7 @@ const CustomerTickets = ({ ticketPromise }) => {
                         ticketsData.map(ticket => (
                             <div
                                 key={ticket.id}
-                                onClick={() => handleAddToTask(ticket)} // 3. Click event
+                                onClick={() => handleAddToTask(ticket,toast("In Progress"))} // 3. Click event
                                 className='cursor-pointer hover:scale-[1.02] '
                             >
                                 <div className="shadow-md p-4 bg-white rounded-xl grid gap-3 border border-gray-100">
