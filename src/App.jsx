@@ -5,6 +5,8 @@ import Banner from './Components/Banner/Banner'
 import CustomerTickets from './Components/CustomerTickets/CustomerTickets'
 import Footer from './Components/Footer/Footer'
 import Navbar from './Components/Navbar/Navbar'
+  import { ToastContainer, toast } from 'react-toastify';
+
 
 const fetchTickets = async () =>{
     const res = await fetch("/CostomerTickets.json")
@@ -22,6 +24,7 @@ function App() {
         <CustomerTickets ticketPromise={ticketPromise}></CustomerTickets>
       </Suspense>
       <Footer></Footer>
+      <ToastContainer/>
     </>
   )
 }

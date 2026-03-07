@@ -1,6 +1,7 @@
 import React, { use, useState } from 'react';
 import calender from '../../assets/calender.png';
 import dot from '../../assets/dot.png';
+import { toast } from 'react-toastify';
 
 const CustomerTickets = ({ ticketPromise }) => {
     const ticketsData = use(ticketPromise);
@@ -71,7 +72,7 @@ const CustomerTickets = ({ ticketPromise }) => {
                             tasks.map(task => (
                                 <div key={task.id} className='w-full rounded-xl p-4 bg-white shadow-sm border border-gray-100'>
                                     <h3 className='font-bold mb-3'>{task.title}</h3>
-                                    <button className='w-full bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition-colors'>
+                                    <button onClick={()=>toast("Complete")} className='w-full bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition-colors'>
                                         Complete
                                     </button>
                                 </div>
